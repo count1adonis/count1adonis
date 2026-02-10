@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rose Problem Visual</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 40px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #ffeef8 0%, #fff5e6 100%);
+        }
+        .container {
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #d63384;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .problem {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #d63384;
+        }
+        .roses-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        .rose {
+            font-size: 50px;
+            transition: transform 0.3s;
+        }
+        .rose:hover {
+            transform: scale(1.2);
+        }
+        .legend {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 18px;
+            font-weight: 500;
+        }
+        .color-box {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: 2px solid #333;
+        }
+        .white { color: #ddd; text-shadow: 0 0 2px #999; }
+        .red { color: #dc3545; }
+        .pink { color: #ff69b4; }
+        .solution {
+            background: #e7f3ff;
+            padding: 20px;
+            border-radius: 12px;
+            margin: 20px 0;
+            border-left: 5px solid #0d6efd;
+        }
+        .calculation {
+            font-family: 'Courier New', monospace;
+            background: white;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 10px 0;
+            font-size: 16px;
+        }
+        .answer {
+            background: #d4edda;
+            padding: 20px;
+            border-radius: 12px;
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            color: #155724;
+            border: 3px solid #28a745;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🌹 Cecil's Rose Problem 🌹</h1>
+
+        <div class="problem">
+            <strong>Problem:</strong> Cecil bought 11 roses. 4 of the roses were white. There were 2 more red roses than white roses. The rest of the roses were pink. What fraction of the roses were pink?
+        </div>
+
+        <div class="roses-container">
+            <span class="rose white">🌹</span>
+            <span class="rose white">🌹</span>
+            <span class="rose white">🌹</span>
+            <span class="rose white">🌹</span>
+            <span class="rose red">🌹</span>
+            <span class="rose red">🌹</span>
+            <span class="rose red">🌹</span>
+            <span class="rose red">🌹</span>
+            <span class="rose red">🌹</span>
+            <span class="rose red">🌹</span>
+            <span class="rose pink">🌹</span>
+        </div>
+
+        <div class="legend">
+            <div class="legend-item">
+                <div class="color-box" style="background: #f0f0f0;"></div>
+                <span>White: 4 roses</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #dc3545;"></div>
+                <span>Red: 6 roses</span>
+            </div>
+            <div class="legend-item">
+                <div class="color-box" style="background: #ff69b4;"></div>
+                <span>Pink: 1 rose</span>
+            </div>
+        </div>
+
+        <div class="solution">
+            <h3 style="color: #0d6efd; margin-top: 0;">Step-by-Step Solution:</h3>
+
+            <div class="calculation">
+                <strong>Step 1:</strong> Find red roses<br>
+                Red roses = White roses + 2<br>
+                Red roses = 4 + 2 = <strong>6 roses</strong>
+            </div>
+
+            <div class="calculation">
+                <strong>Step 2:</strong> Find pink roses<br>
+                Pink roses = Total - White - Red<br>
+                Pink roses = 11 - 4 - 6 = <strong>1 rose</strong>
+            </div>
+
+            <div class="calculation">
+                <strong>Step 3:</strong> Find the fraction<br>
+                Fraction = Pink roses ÷ Total roses<br>
+                Fraction = 1 ÷ 11 = <strong>1/11</strong>
+            </div>
+        </div>
+
+        <div class="answer">
+            🎯 Answer: 1/11 of the roses were pink
+        </div>
+    </div>
+</body>
+</html>
