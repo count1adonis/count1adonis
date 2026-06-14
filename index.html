@@ -9,14 +9,15 @@
             --pink: #d63384;
             --blue: #0d6efd;
             --green: #28a745;
+            --violet: #7048e8;
             --bg1: #ffeef8;
             --bg2: #fff5e6;
         }
         * { box-sizing: border-box; }
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            max-width: 820px;
-            margin: 40px auto;
+            max-width: 860px;
+            margin: 36px auto;
             padding: 20px;
             background: linear-gradient(135deg, var(--bg1) 0%, var(--bg2) 100%);
             min-height: 100vh;
@@ -27,137 +28,151 @@
             padding: 30px;
             box-shadow: 0 8px 32px rgba(0,0,0,0.1);
         }
-        h1 {
-            color: var(--pink);
-            text-align: center;
-            margin-bottom: 6px;
+        h1 { color: var(--pink); text-align: center; margin-bottom: 6px; }
+        .subtitle { text-align: center; color: #777; margin: 0 0 24px; }
+
+        /* ---------- Controls bar ---------- */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: center;
+            justify-content: center;
+            background: #faf7ff;
+            border: 1px solid #efe7ff;
+            border-radius: 14px;
+            padding: 14px 16px;
+            margin-bottom: 22px;
         }
-        .subtitle {
-            text-align: center;
-            color: #777;
-            margin-top: 0;
-            margin-bottom: 28px;
+        .control { display: flex; align-items: center; gap: 8px; font-size: 14px; color: #444; }
+        .control select {
+            padding: 7px 10px;
+            border: 2px solid #eee;
+            border-radius: 9px;
+            font-size: 14px;
+            background: white;
+            cursor: pointer;
         }
+        .switch { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; user-select: none; }
+        .switch input { display: none; }
+        .switch .track {
+            width: 42px; height: 24px; border-radius: 999px;
+            background: #ccc; position: relative; transition: background .2s;
+        }
+        .switch .track::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 18px; height: 18px; border-radius: 50%;
+            background: white; transition: transform .2s;
+        }
+        .switch input:checked + .track { background: var(--violet); }
+        .switch input:checked + .track::after { transform: translateX(18px); }
+
+        .ai-config {
+            margin-bottom: 22px;
+            background: #f3f0ff;
+            border-left: 5px solid var(--violet);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+        .ai-config input {
+            width: 100%;
+            padding: 11px 13px;
+            border: 2px solid #e3dbff;
+            border-radius: 9px;
+            font-size: 14px;
+            outline: none;
+        }
+        .ai-config input:focus { border-color: var(--violet); }
+        .ai-config .note { font-size: 12px; color: #7a6ca8; margin: 8px 0 0; }
 
         /* ---------- Upload screen ---------- */
         .dropzone {
             border: 3px dashed #f3a7d0;
             border-radius: 16px;
-            padding: 48px 24px;
+            padding: 46px 24px;
             text-align: center;
             transition: background .2s, border-color .2s;
             cursor: pointer;
             background: #fff8fc;
         }
-        .dropzone.dragover {
-            background: #ffe6f4;
-            border-color: var(--pink);
-        }
-        .dropzone .icon { font-size: 54px; }
+        .dropzone.dragover { background: #ffe6f4; border-color: var(--pink); }
+        .dropzone .icon { font-size: 52px; }
         .dropzone p { color: #555; margin: 10px 0 0; }
         .dropzone .hint { font-size: 13px; color: #999; }
 
         .divider {
-            display: flex;
-            align-items: center;
-            text-align: center;
-            color: #bbb;
-            margin: 26px 0;
+            display: flex; align-items: center; text-align: center;
+            color: #bbb; margin: 24px 0;
         }
-        .divider::before, .divider::after {
-            content: '';
-            flex: 1;
-            border-bottom: 1px solid #eee;
-        }
+        .divider::before, .divider::after { content: ''; flex: 1; border-bottom: 1px solid #eee; }
         .divider span { padding: 0 14px; font-size: 14px; }
 
         .link-row { display: flex; gap: 10px; flex-wrap: wrap; }
         .link-row input {
-            flex: 1;
-            min-width: 220px;
+            flex: 1; min-width: 220px;
             padding: 14px 16px;
-            border: 2px solid #eee;
-            border-radius: 12px;
-            font-size: 15px;
-            outline: none;
-            transition: border-color .2s;
+            border: 2px solid #eee; border-radius: 12px;
+            font-size: 15px; outline: none; transition: border-color .2s;
         }
         .link-row input:focus { border-color: var(--blue); }
 
         button.primary {
-            background: var(--pink);
-            color: white;
-            border: none;
-            border-radius: 12px;
-            padding: 14px 22px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
+            background: var(--pink); color: white; border: none;
+            border-radius: 12px; padding: 14px 22px;
+            font-size: 15px; font-weight: 600; cursor: pointer;
             transition: filter .2s, transform .1s;
         }
         button.primary:hover { filter: brightness(1.08); }
         button.primary:active { transform: translateY(1px); }
+        button.primary:disabled { opacity: .55; cursor: not-allowed; }
         button.ghost {
-            background: transparent;
-            color: var(--blue);
-            border: 2px solid var(--blue);
-            border-radius: 12px;
-            padding: 12px 20px;
-            font-size: 15px;
-            font-weight: 600;
-            cursor: pointer;
+            background: transparent; color: var(--blue);
+            border: 2px solid var(--blue); border-radius: 12px;
+            padding: 12px 20px; font-size: 15px; font-weight: 600; cursor: pointer;
         }
 
         .source-banner {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            background: #f1f7ff;
-            border-left: 5px solid var(--blue);
-            padding: 12px 16px;
-            border-radius: 10px;
-            margin-bottom: 22px;
-            font-size: 14px;
-            color: #34495e;
-            word-break: break-all;
+            display: flex; align-items: center; gap: 10px;
+            background: #f1f7ff; border-left: 5px solid var(--blue);
+            padding: 12px 16px; border-radius: 10px; margin-bottom: 22px;
+            font-size: 14px; color: #34495e; word-break: break-word;
+        }
+        .ai-badge {
+            display: inline-block; background: var(--violet); color: white;
+            font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+            margin-left: auto; white-space: nowrap;
         }
 
         .video-wrap {
-            position: relative;
-            padding-bottom: 56.25%;
-            height: 0;
-            border-radius: 14px;
-            overflow: hidden;
-            margin-bottom: 24px;
-            background: #000;
+            position: relative; padding-bottom: 56.25%; height: 0;
+            border-radius: 14px; overflow: hidden; margin-bottom: 24px; background: #000;
         }
         .video-wrap iframe {
-            position: absolute;
-            top: 0; left: 0;
-            width: 100%; height: 100%;
-            border: 0;
+            position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0;
         }
+
+        /* ---------- Loading ---------- */
+        .loader { text-align: center; padding: 50px 20px; }
+        .spinner {
+            width: 46px; height: 46px; margin: 0 auto 18px;
+            border: 5px solid #eee; border-top-color: var(--violet);
+            border-radius: 50%; animation: spin 0.8s linear infinite;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .loader p { color: #666; }
 
         /* ---------- Quiz ---------- */
         .question {
-            background: #f8f9fa;
-            padding: 20px;
-            border-radius: 12px;
-            margin: 18px 0;
-            border-left: 5px solid var(--pink);
+            background: #f8f9fa; padding: 20px; border-radius: 12px;
+            margin: 18px 0; border-left: 5px solid var(--pink);
         }
         .question .q-num { color: var(--pink); font-weight: 700; }
         .question .q-text { font-size: 17px; margin: 6px 0 14px; }
         .options { display: flex; flex-direction: column; gap: 10px; }
         .option {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 12px 14px;
-            border: 2px solid #eee;
-            border-radius: 10px;
-            cursor: pointer;
-            transition: background .15s, border-color .15s;
+            display: flex; align-items: center; gap: 10px;
+            padding: 12px 14px; border: 2px solid #eee; border-radius: 10px;
+            cursor: pointer; transition: background .15s, border-color .15s;
         }
         .option:hover { background: #fff; border-color: #ddd; }
         .option input { accent-color: var(--pink); transform: scale(1.2); }
@@ -166,34 +181,23 @@
         .option.disabled { cursor: default; }
 
         .progress-bar {
-            height: 8px;
-            background: #eee;
-            border-radius: 8px;
-            overflow: hidden;
-            margin-bottom: 22px;
+            height: 8px; background: #eee; border-radius: 8px;
+            overflow: hidden; margin-bottom: 22px;
         }
         .progress-bar > div {
-            height: 100%;
-            width: 0;
-            background: var(--pink);
-            transition: width .3s;
+            height: 100%; width: 0; background: var(--pink); transition: width .3s;
         }
 
         .actions { display: flex; gap: 12px; justify-content: space-between; margin-top: 24px; flex-wrap: wrap; }
 
         .answer {
-            background: #d4edda;
-            padding: 24px;
-            border-radius: 12px;
-            text-align: center;
-            font-size: 22px;
-            font-weight: bold;
-            color: #155724;
-            border: 3px solid var(--green);
-            margin-top: 10px;
+            background: #d4edda; padding: 24px; border-radius: 12px;
+            text-align: center; font-size: 22px; font-weight: bold;
+            color: #155724; border: 3px solid var(--green); margin-top: 10px;
         }
         .hidden { display: none !important; }
         .feedback { font-size: 14px; margin-top: 10px; color: #555; min-height: 18px; }
+        .err { color: #c0392b; }
     </style>
 </head>
 <body>
@@ -203,11 +207,41 @@
 
         <!-- ===== Upload screen ===== -->
         <section id="upload-screen">
+            <div class="controls">
+                <div class="control">
+                    <span>Questions</span>
+                    <select id="count-select">
+                        <option>3</option>
+                        <option selected>5</option>
+                        <option>8</option>
+                        <option>10</option>
+                    </select>
+                </div>
+                <div class="control">
+                    <span>Difficulty</span>
+                    <select id="difficulty-select">
+                        <option value="easy">Easy</option>
+                        <option value="medium" selected>Medium</option>
+                        <option value="hard">Hard</option>
+                    </select>
+                </div>
+                <label class="switch" title="Use Claude to generate real, content-aware questions">
+                    <input type="checkbox" id="ai-toggle">
+                    <span class="track"></span>
+                    <span>✨ AI mode</span>
+                </label>
+            </div>
+
+            <div class="ai-config hidden" id="ai-config">
+                <input type="password" id="api-key" placeholder="Paste your Anthropic API key (sk-ant-…)" autocomplete="off">
+                <p class="note">🔒 Your key is stored only in this browser (localStorage) and sent directly to Anthropic — never to any other server. With AI mode on, PDFs, images and text generate genuinely content-aware quizzes.</p>
+            </div>
+
             <div class="dropzone" id="dropzone">
                 <div class="icon">📄</div>
                 <p><strong>Drop a file here</strong> or click to browse</p>
-                <p class="hint">.txt, .md, .csv, .json — text files generate questions from their content</p>
-                <input type="file" id="file-input" class="hidden" accept=".txt,.md,.csv,.json,.pdf,.doc,.docx">
+                <p class="hint" id="dz-hint">.txt, .md, .csv, .json — text files generate questions from their content</p>
+                <input type="file" id="file-input" class="hidden" accept=".txt,.md,.csv,.json,.pdf,.png,.jpg,.jpeg,.webp,.gif,.doc,.docx">
             </div>
 
             <div class="divider"><span>OR</span></div>
@@ -217,6 +251,14 @@
                 <button class="primary" id="link-btn">Make Quiz</button>
             </div>
             <p class="feedback" id="upload-feedback"></p>
+        </section>
+
+        <!-- ===== Loading screen ===== -->
+        <section id="loading-screen" class="hidden">
+            <div class="loader">
+                <div class="spinner"></div>
+                <p id="loading-text">Generating your quiz…</p>
+            </div>
         </section>
 
         <!-- ===== Quiz screen ===== -->
@@ -242,14 +284,38 @@
 
     const $ = (id) => document.getElementById(id);
     const uploadScreen = $("upload-screen");
+    const loadingScreen = $("loading-screen");
     const quizScreen = $("quiz-screen");
     const dropzone = $("dropzone");
     const fileInput = $("file-input");
     const linkInput = $("link-input");
     const uploadFeedback = $("upload-feedback");
+    const apiKeyInput = $("api-key");
+
+    const API_URL = "https://api.anthropic.com/v1/messages";
+    const MODEL = "claude-opus-4-8";
+    const KEY_STORE = "quizmorph_api_key";
 
     let currentQuiz = [];   // [{q, options:[], answer:index, explain}]
     let submitted = false;
+
+    /* ---------------- AI mode toggle + key persistence ---------------- */
+
+    apiKeyInput.value = localStorage.getItem(KEY_STORE) || "";
+    apiKeyInput.addEventListener("change", () => {
+        localStorage.setItem(KEY_STORE, apiKeyInput.value.trim());
+    });
+
+    $("ai-toggle").addEventListener("change", (e) => {
+        $("ai-config").classList.toggle("hidden", !e.target.checked);
+        $("dz-hint").textContent = e.target.checked
+            ? "Text, PDF and image files generate AI quizzes from their actual content"
+            : ".txt, .md, .csv, .json — text files generate questions from their content";
+    });
+
+    const aiEnabled = () => $("ai-toggle").checked && apiKeyInput.value.trim();
+    const numQuestions = () => parseInt($("count-select").value, 10);
+    const difficulty = () => $("difficulty-select").value;
 
     /* ---------------- Source handlers ---------------- */
 
@@ -277,47 +343,185 @@
 
     /* ---------------- File handling ---------------- */
 
-    function handleFile(file) {
+    async function handleFile(file) {
         uploadFeedback.textContent = "";
-        const textTypes = /\.(txt|md|csv|json)$/i;
-        if (textTypes.test(file.name)) {
-            const reader = new FileReader();
-            reader.onload = () => {
-                const quiz = buildQuizFromText(reader.result, file.name);
-                startQuiz(quiz, "📄 " + file.name + " — " + quiz.length + " questions generated from the content", null);
-            };
-            reader.onerror = () => { uploadFeedback.textContent = "Could not read that file."; };
-            reader.readAsText(file);
+        const isText = /\.(txt|md|csv|json)$/i.test(file.name);
+        const isPdf = /\.pdf$/i.test(file.name);
+        const isImage = /\.(png|jpe?g|webp|gif)$/i.test(file.name);
+
+        // ---- AI mode: send real content to Claude ----
+        if (aiEnabled()) {
+            try {
+                if (isText) {
+                    const text = await readAsText(file);
+                    await runAI([{ type: "text", text: clip(text, 60000) }],
+                        "the uploaded document “" + file.name + "”", "📄 " + file.name, null);
+                    return;
+                }
+                if (isPdf) {
+                    const b64 = await readAsBase64(file);
+                    await runAI([{ type: "document",
+                        source: { type: "base64", media_type: "application/pdf", data: b64 } }],
+                        "the uploaded PDF “" + file.name + "”", "📕 " + file.name, null);
+                    return;
+                }
+                if (isImage) {
+                    const b64 = await readAsBase64(file);
+                    await runAI([{ type: "image",
+                        source: { type: "base64", media_type: mimeOf(file.name), data: b64 } }],
+                        "the uploaded image “" + file.name + "”", "🖼️ " + file.name, null);
+                    return;
+                }
+                uploadFeedback.textContent = "AI mode supports text, PDF and image files. Try one of those.";
+                return;
+            } catch (err) {
+                showError(err);
+                return;
+            }
+        }
+
+        // ---- Offline heuristic mode ----
+        if (isText) {
+            const text = await readAsText(file);
+            const quiz = buildQuizFromText(text, file.name);
+            startQuiz(quiz, "📄 " + file.name + " — " + quiz.length + " questions from the content", null);
         } else {
-            // Non-text files (pdf/doc/images/video files): we can't parse content
-            // in-browser without extra libraries, so generate a scaffold quiz.
             const quiz = buildScaffoldQuiz(file.name);
-            startQuiz(quiz, "📎 " + file.name + " — starter quiz (text files give content-based questions)", null);
+            startQuiz(quiz, "📎 " + file.name + " — starter quiz (turn on AI mode for content-based questions)", null);
         }
     }
 
     /* ---------------- Video handling ---------------- */
 
-    function handleVideoLink(url) {
+    async function handleVideoLink(url) {
         const embed = toEmbedUrl(url);
         if (!embed) { uploadFeedback.textContent = "That doesn't look like a YouTube or Vimeo link."; return; }
+
+        if (aiEnabled()) {
+            // The model can't watch the video, so generate from the topic the URL implies.
+            try {
+                await runAI(
+                    [{ type: "text", text:
+                        "I'm studying a video at this link: " + url +
+                        "\nInfer the most likely subject from the URL/slug and create a general " +
+                        "comprehension quiz a viewer should be able to answer after watching it." }],
+                    "this video", "🎬 Video quiz", embed);
+                return;
+            } catch (err) { showError(err); return; }
+        }
+
         const quiz = buildVideoQuiz(url);
         startQuiz(quiz, "🎬 Video quiz — watch, then answer", embed);
     }
 
     function toEmbedUrl(url) {
-        // YouTube
         let m = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
         if (m) return "https://www.youtube.com/embed/" + m[1];
-        // Vimeo
         m = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
         if (m) return "https://player.vimeo.com/video/" + m[1];
         return null;
     }
 
-    /* ---------------- Quiz generators ---------------- */
+    /* ---------------- AI generation (Claude API, direct from browser) ---------------- */
 
-    // Build comprehension questions from raw text.
+    async function runAI(contentBlocks, subject, banner, embedUrl) {
+        showLoading("✨ Asking Claude to read it and write your quiz…");
+
+        const n = numQuestions();
+        const instruction =
+            "Create a " + difficulty() + "-difficulty multiple-choice quiz with exactly " + n +
+            " questions based on " + subject + ". Each question must have exactly 4 options, " +
+            "exactly one correct answer (give its 0-based index), and a one-sentence explanation. " +
+            "Base questions on the actual content provided. Vary what you test.";
+
+        const schema = {
+            type: "object",
+            additionalProperties: false,
+            properties: {
+                questions: {
+                    type: "array",
+                    items: {
+                        type: "object",
+                        additionalProperties: false,
+                        properties: {
+                            q: { type: "string" },
+                            options: { type: "array", items: { type: "string" } },
+                            answer: { type: "integer" },
+                            explain: { type: "string" }
+                        },
+                        required: ["q", "options", "answer", "explain"]
+                    }
+                }
+            },
+            required: ["questions"]
+        };
+
+        const body = {
+            model: MODEL,
+            max_tokens: 4000,
+            output_config: { format: { type: "json_schema", schema: schema } },
+            messages: [{ role: "user", content: [...contentBlocks, { type: "text", text: instruction }] }]
+        };
+
+        let resp;
+        try {
+            resp = await fetch(API_URL, {
+                method: "POST",
+                headers: {
+                    "content-type": "application/json",
+                    "x-api-key": apiKeyInput.value.trim(),
+                    "anthropic-version": "2023-06-01",
+                    "anthropic-dangerous-direct-browser-access": "true"
+                },
+                body: JSON.stringify(body)
+            });
+        } catch (e) {
+            throw new Error("Network error contacting Anthropic. Check your connection.");
+        }
+
+        if (!resp.ok) {
+            let detail = "";
+            try { detail = (await resp.json()).error?.message || ""; } catch (e) {}
+            if (resp.status === 401) throw new Error("Invalid API key (401). Check the key and try again.");
+            if (resp.status === 429) throw new Error("Rate limited (429). Wait a moment and retry.");
+            throw new Error("Claude API error " + resp.status + (detail ? ": " + detail : ""));
+        }
+
+        const data = await resp.json();
+        if (data.stop_reason === "refusal") throw new Error("Claude declined to generate a quiz for this content.");
+
+        const textBlock = (data.content || []).find(b => b.type === "text");
+        if (!textBlock) throw new Error("No quiz returned by Claude.");
+
+        let parsed;
+        try { parsed = JSON.parse(textBlock.text); }
+        catch (e) { throw new Error("Could not parse the quiz Claude returned."); }
+
+        const quiz = normalizeQuiz(parsed.questions);
+        if (!quiz.length) throw new Error("Claude returned an empty quiz. Try again.");
+
+        startQuiz(quiz, banner + ' <span class="ai-badge">✨ AI-generated</span>', embedUrl, true);
+    }
+
+    // Validate / clamp AI output into our quiz shape.
+    function normalizeQuiz(questions) {
+        if (!Array.isArray(questions)) return [];
+        return questions
+            .filter(item => item && typeof item.q === "string" && Array.isArray(item.options) && item.options.length >= 2)
+            .map(item => {
+                let answer = parseInt(item.answer, 10);
+                if (isNaN(answer) || answer < 0 || answer >= item.options.length) answer = 0;
+                return {
+                    q: item.q,
+                    options: item.options.map(String),
+                    answer,
+                    explain: typeof item.explain === "string" ? item.explain : ""
+                };
+            });
+    }
+
+    /* ---------------- Offline quiz generators ---------------- */
+
     function buildQuizFromText(text, name) {
         const clean = text.replace(/\s+/g, " ").trim();
         const sentences = clean
@@ -325,36 +529,28 @@
             .map(s => s.trim())
             .filter(s => s.split(" ").length >= 5 && s.length < 220);
 
-        // Collect candidate "important" words (longish, alphabetic).
         const words = clean.match(/\b[A-Za-z]{5,}\b/g) || [];
         const freq = {};
         words.forEach(w => { const k = w.toLowerCase(); freq[k] = (freq[k] || 0) + 1; });
         const stop = new Set(["which","there","their","about","would","could","these","those","other","because","through","while","where","being","after","before","should","every"]);
-        const keyWords = Object.keys(freq)
-            .filter(w => !stop.has(w))
-            .sort((a, b) => freq[b] - freq[a]);
+        const keyWords = Object.keys(freq).filter(w => !stop.has(w)).sort((a, b) => freq[b] - freq[a]);
 
         const quiz = [];
         const used = new Set();
+        const target = numQuestions();
 
         for (const sentence of sentences) {
-            if (quiz.length >= 6) break;
-            // pick a key word that appears in this sentence
-            const target = keyWords.find(w =>
-                !used.has(w) && new RegExp("\\b" + w + "\\b", "i").test(sentence));
-            if (!target) continue;
-            used.add(target);
+            if (quiz.length >= target) break;
+            const key = keyWords.find(w => !used.has(w) && new RegExp("\\b" + w + "\\b", "i").test(sentence));
+            if (!key) continue;
+            used.add(key);
 
-            const original = sentence.match(new RegExp("\\b" + target + "\\b", "i"))[0];
+            const original = sentence.match(new RegExp("\\b" + key + "\\b", "i"))[0];
             const blanked = sentence.replace(original, "_____");
 
             const distractors = keyWords
-                .filter(w => w !== target && !used.has(w))
-                .slice(0, 12)
-                .sort(() => Math.random() - 0.5)
-                .slice(0, 3)
-                .map(capitalize);
-
+                .filter(w => w !== key && !used.has(w))
+                .slice(0, 12).sort(() => Math.random() - 0.5).slice(0, 3).map(capitalize);
             if (distractors.length < 3) continue;
 
             const options = shuffle([capitalize(original), ...distractors]);
@@ -365,19 +561,16 @@
                 explain: "The original text reads “" + sentence + "”"
             });
         }
-
-        if (quiz.length === 0) return buildScaffoldQuiz(name);
-        return quiz;
+        return quiz.length ? quiz : buildScaffoldQuiz(name);
     }
 
-    // Generic quiz for files we can't parse client-side.
     function buildScaffoldQuiz(name) {
         return [
             {
                 q: "What is the title of the uploaded source?",
                 options: shuffleKeep(name, ["Untitled", "Lecture 1", "Final Notes"]),
-                answer: -1, // resolved below
-                explain: "This is taken straight from the file name."
+                answer: -1,
+                explain: "Taken straight from the file name."
             },
             {
                 q: "After reviewing this material, which study method helps retention most?",
@@ -397,8 +590,8 @@
         });
     }
 
-    // Quiz scaffold for video sources (content can't be transcribed offline).
     function buildVideoQuiz(url) {
+        const host = /vimeo/.test(url) ? "Vimeo" : "YouTube";
         return [
             {
                 q: "Watch the video above. What is its main topic?",
@@ -414,28 +607,22 @@
             },
             {
                 q: "Which platform is this video hosted on?",
-                options: shuffleKeep(
-                    /vimeo/.test(url) ? "Vimeo" : "YouTube",
-                    ["Vimeo", "YouTube", "Dailymotion"].filter(p => p !== (/vimeo/.test(url) ? "Vimeo" : "YouTube"))
-                ),
+                options: shuffleKeep(host, ["Vimeo", "YouTube", "Dailymotion"].filter(p => p !== host)),
                 answer: -1,
                 explain: "Detected from the link you pasted."
             }
         ].map(item => {
-            if (item.answer === -1) {
-                const host = /vimeo/.test(url) ? "Vimeo" : "YouTube";
-                item.answer = item.options.indexOf(host);
-            }
+            if (item.answer === -1) item.answer = item.options.indexOf(host);
             return item;
         });
     }
 
     /* ---------------- Render ---------------- */
 
-    function startQuiz(quiz, bannerText, embedUrl) {
+    function startQuiz(quiz, bannerHtml, embedUrl, isHtml) {
         currentQuiz = quiz;
         submitted = false;
-        $("source-banner").textContent = bannerText;
+        $("source-banner").innerHTML = isHtml ? bannerHtml : escapeHtml(bannerHtml);
 
         const videoWrap = $("video-wrap");
         if (embedUrl) {
@@ -451,6 +638,7 @@
         $("result").classList.add("hidden");
         $("result").innerHTML = "";
         $("submit-btn").classList.remove("hidden");
+        loadingScreen.classList.add("hidden");
         uploadScreen.classList.add("hidden");
         quizScreen.classList.remove("hidden");
         updateProgress();
@@ -518,19 +706,61 @@
         result.scrollIntoView({ behavior: "smooth" });
     }
 
+    /* ---------------- Screens / helpers ---------------- */
+
+    function showLoading(text) {
+        $("loading-text").textContent = text || "Generating your quiz…";
+        uploadScreen.classList.add("hidden");
+        quizScreen.classList.add("hidden");
+        loadingScreen.classList.remove("hidden");
+        window.scrollTo(0, 0);
+    }
+
+    function showError(err) {
+        loadingScreen.classList.add("hidden");
+        quizScreen.classList.add("hidden");
+        uploadScreen.classList.remove("hidden");
+        uploadFeedback.className = "feedback err";
+        uploadFeedback.textContent = "⚠️ " + (err && err.message ? err.message : err);
+    }
+
     function resetToUpload() {
         currentQuiz = [];
         submitted = false;
         fileInput.value = "";
         linkInput.value = "";
+        uploadFeedback.className = "feedback";
         uploadFeedback.textContent = "";
+        loadingScreen.classList.add("hidden");
         quizScreen.classList.add("hidden");
         uploadScreen.classList.remove("hidden");
         window.scrollTo(0, 0);
     }
 
-    /* ---------------- Helpers ---------------- */
-
+    function readAsText(file) {
+        return new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => res(r.result);
+            r.onerror = () => rej(new Error("Could not read that file."));
+            r.readAsText(file);
+        });
+    }
+    function readAsBase64(file) {
+        return new Promise((res, rej) => {
+            const r = new FileReader();
+            r.onload = () => res(String(r.result).split(",")[1]);
+            r.onerror = () => rej(new Error("Could not read that file."));
+            r.readAsDataURL(file);
+        });
+    }
+    function mimeOf(name) {
+        if (/\.png$/i.test(name)) return "image/png";
+        if (/\.(jpe?g)$/i.test(name)) return "image/jpeg";
+        if (/\.webp$/i.test(name)) return "image/webp";
+        if (/\.gif$/i.test(name)) return "image/gif";
+        return "image/png";
+    }
+    function clip(s, n) { return s.length > n ? s.slice(0, n) : s; }
     function shuffle(arr) { return arr.slice().sort(() => Math.random() - 0.5); }
     function shuffleKeep(correct, others) { return shuffle([correct, ...others]); }
     function capitalize(w) { return w.charAt(0).toUpperCase() + w.slice(1); }
